@@ -39,7 +39,18 @@ function refresh(){
   link.setAttribute('href',link.dataset.original+(tail?'?'+tail:''));
  }
 }
-for(const b of cats)b.addEventListener('click',()=>{category=b.dataset.category;refresh();});
+const navMenus=[...document.querySelectorAll('.news-nav .nav-menu')];
+function closeMenus(except=null){
+ for(const m of navMenus)if(m!==except)m.open=false;
+}
+for(const menu of navMenus){
+ menu.addEventListener('toggle',()=>{if(menu.open)closeMenus(menu);});
+ menu.addEventListener('keydown',evt=>{
+  if(evt.key==='Escape'&&menu.open){evt.preventDefault();menu.open=false;menu.querySelector('summary').focus();}
+ });
+}
+document.addEventListener('click',evt=>{if(!evt.target.closest('.news-nav .nav-menu'))closeMenus();});
+for(const b of cats)b.addEventListener('click',()=>{category=b.dataset.category;refresh();const menu=b.closest('.nav-menu');closeMenus();if(menu)menu.querySelector('summary').focus();});
 for(const b of tags)b.addEventListener('click',()=>{const t=b.dataset.tag;if(active.has(t))active.delete(t);else active.add(t);refresh();});
 sort.addEventListener('change',refresh);issue.addEventListener('change',refresh);
 clear.addEventListener('click',()=>{category='';active.clear();committedQuery='';q.value='';sort.value='recent';issue.value='';refresh();q.focus();});

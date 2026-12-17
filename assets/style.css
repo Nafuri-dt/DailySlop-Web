@@ -40,3 +40,13 @@
 #lead-title a:hover{text-decoration:underline}
 @media(max-width:620px){.news-nav .frame{padding-inline:10px}.news-nav .tools{grid-template-columns:minmax(0,1fr) minmax(110px,46%);gap:8px}.news-search button{padding-inline:8px}.news-nav .news-search input{font-size:16px}.news-nav .chip{font-size:12px;padding-inline:6px}.news-nav+main .shell{margin-top:6px}}
 .story-row{padding-block:3px}
+
+/* Anchored disclosure menus; secondary navigation keeps its height when open. */
+.news-nav{position:relative;z-index:5}
+.news-nav [aria-label="분야"]{position:relative}
+.news-nav .nav-menu{position:relative}
+.news-nav .nav-menu[open]>summary,.news-nav .nav-menu:has(button[aria-pressed="true"])>summary{background:#183451;color:white;border-color:#183451}
+.news-nav .nav-submenu{position:absolute;inset-block-start:calc(100% + 7px);inset-inline-start:0;z-index:6;width:max-content;min-width:8rem;max-width:min(20rem,calc(100vw - 20px));background:#fff;border:1px solid #cbd6e4;border-radius:8px;box-shadow:0 8px 24px #17284027;padding:8px;gap:6px}
+.news-nav .nav-submenu .chip{min-height:34px}
+.news-search button span{font-size:1.2em;line-height:1}
+@media(max-width:620px){.news-nav .nav-menu{position:static}.news-nav .nav-submenu{inset-inline-start:0}}
