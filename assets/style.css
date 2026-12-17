@@ -50,3 +50,8 @@
 .news-nav .nav-submenu .chip{min-height:34px}
 .news-search button span{font-size:1.2em;line-height:1}
 @media(max-width:620px){.news-nav .nav-menu{position:static}.news-nav .nav-submenu{inset-inline-start:0}}
+
+/* Square, white category overlays on both the board and article pages. */
+.news-nav .nav-submenu{border-radius:0}
+.news-nav .nav-submenu .chip{display:flex;align-items:center;justify-content:flex-start;width:100%;box-sizing:border-box;border:1px solid #cbd6e4;border-radius:0;background:#fff;color:#17243a;text-align:left;text-decoration:none}
+.news-nav .nav-submenu .chip:hover,.news-nav .nav-submenu .chip[aria-pressed="true"]{border-color:#64748b;background:#f1f5f9;color:#17243a}
