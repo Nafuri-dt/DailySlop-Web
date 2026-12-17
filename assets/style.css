@@ -24,3 +24,19 @@
  .paper{margin:10px 0 24px;padding:16px}.paper .standfirst{font-size:17px}
 }
 @media(max-width:355px){.story summary{grid-template-columns:53px minmax(0,1fr) 13px}.story-thumb{width:53px;height:30px}.tabs{padding-inline:12px}.kicker{max-width:128px;text-align:right}}
+
+/* Second masthead band; filters commit only when submitted. */
+.news-nav{border-inline:0;border-top:0}
+.news-nav .tools{margin:0;min-height:43px;grid-template-columns:minmax(0,1fr) clamp(13rem,24vw,20rem);align-items:center;gap:12px;padding:3px 0}
+.news-nav .frame{padding-inline:18px}
+.news-nav .tags{gap:5px}
+.news-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;min-width:0}
+.news-nav .news-search input{min-width:0;min-height:35px;width:100%;font-size:15px}
+.news-search button{min-height:35px;padding:0 13px;color:#fff;background:#183451;border:1px solid #183451;border-radius:5px;cursor:pointer;font:inherit;font-size:14px;font-weight:750;white-space:nowrap}
+.news-search button:hover{background:#20558a}
+.news-nav+main .shell{margin-top:8px}
+#lead-title{font-size:clamp(24px,4vw,38px);line-height:1.2;font-weight:850;letter-spacing:-.045em;margin:8px 0 12px;overflow-wrap:anywhere}
+#lead-title a{color:#17243a;text-decoration:none}
+#lead-title a:hover{text-decoration:underline}
+@media(max-width:620px){.news-nav .frame{padding-inline:10px}.news-nav .tools{grid-template-columns:minmax(0,1fr) minmax(110px,46%);gap:8px}.news-search button{padding-inline:8px}.news-nav .news-search input{font-size:16px}.news-nav .chip{font-size:12px;padding-inline:6px}.news-nav+main .shell{margin-top:6px}}
+.story-row{padding-block:3px}

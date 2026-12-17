@@ -5,13 +5,14 @@ const cats=[...document.querySelectorAll('button[data-category]')], tags=[...doc
 const count=document.querySelector('#count'), empty=document.querySelector('#empty'), clear=document.querySelector('#clear');
 const params=new URLSearchParams(location.search), active=new Set(params.getAll('tag').filter(v=>tags.some(b=>b.dataset.tag===v)));
 let category=cats.some(b=>b.dataset.category===params.get('category'))?params.get('category'):'';
-q.value=(params.get('q')||'').slice(0,160);
+let committedQuery=(params.get('q')||'').slice(0,160).trim();
+q.value=committedQuery;
 if([...sort.options].some(o=>o.value===params.get('sort')))sort.value=params.get('sort');
 if([...issue.options].some(o=>o.value===params.get('issue')))issue.value=params.get('issue');
 const records=cards.map(el=>({el,number:Number(el.dataset.number),title:el.querySelector('.headline-text').textContent,short:el.querySelector('.blurb').textContent,summary:el.querySelector('.expanded p').textContent,tags:JSON.parse(el.dataset.tags),category:el.dataset.category,issue:el.dataset.issue,date:el.dataset.date}));
 function state(){
  const p=new URLSearchParams();
- if(q.value.trim())p.set('q',q.value.trim());
+ if(committedQuery)p.set('q',committedQuery);
  if(category)p.set('category',category);
  if(sort.value!=='recent')p.set('sort',sort.value);
  if(issue.value)p.set('issue',issue.value);
@@ -19,7 +20,7 @@ function state(){
  return p.toString();
 }
 function refresh(){
- const matched=DailySlopSearch.shown(records,{query:q.value,category,tags:[...active],issue:issue.value,order:sort.value});
+ const matched=DailySlopSearch.shown(records,{query:committedQuery,category,tags:[...active],issue:issue.value,order:sort.value});
  const visible=new Set(matched.map(r=>r.el));
  for(const r of records)r.el.hidden=!visible.has(r.el);
  const before=[...board.children].filter(el=>visible.has(el));
@@ -40,9 +41,9 @@ function refresh(){
 }
 for(const b of cats)b.addEventListener('click',()=>{category=b.dataset.category;refresh();});
 for(const b of tags)b.addEventListener('click',()=>{const t=b.dataset.tag;if(active.has(t))active.delete(t);else active.add(t);refresh();});
-q.addEventListener('input',refresh);sort.addEventListener('change',refresh);issue.addEventListener('change',refresh);
-clear.addEventListener('click',()=>{category='';active.clear();q.value='';sort.value='recent';issue.value='';refresh();q.focus();});
-document.querySelector('#filter-form').addEventListener('submit',event=>event.preventDefault());
+sort.addEventListener('change',refresh);issue.addEventListener('change',refresh);
+clear.addEventListener('click',()=>{category='';active.clear();committedQuery='';q.value='';sort.value='recent';issue.value='';refresh();q.focus();});
+document.querySelector('#filter-form').addEventListener('submit',event=>{event.preventDefault();committedQuery=q.value.trim().slice(0,160);refresh();});
 refresh();
 const last=document.getElementById(location.hash.slice(1));
 if(last?.matches('article.story')&&!last.hidden){last.querySelector('details').open=true;last.scrollIntoView({block:'nearest'});}
