@@ -31,7 +31,7 @@ document.addEventListener('click',evt=>{if(!evt.target.closest('.news-nav .nav-m
   const doc=new DOMParser().parseFromString(await res.text(),'text/html');
   const norm=s=>String(s).normalize('NFKC').toLocaleLowerCase('ko-KR').trim();
   const validArticle=/^articles\/\d{4}-\d{2}-\d{2}-[a-z0-9-]{1,95}\.html$/;
-  const validImage=/^assets\/(?:editorial-[a-z-]+\.png|story\/\d{4}-\d{2}-\d{2}-(?:am|pm)-[a-z0-9-]{1,90}\.png)$/;
+  const validImage=/^assets\/(?:editorial-[a-z-]+\.png|story\/\d{4}-\d{2}-\d{2}-(?:am|pm)-[a-z0-9-]{1,90}\.(?:png|webp))$/;
   const rows=[...doc.querySelectorAll('#stories .story')].flatMap(card=>{
    const id=card.id,href=card.querySelector('.article-link')?.dataset.original,img=card.querySelector('.story-thumb')?.getAttribute('src'),title=card.querySelector('.headline-text')?.textContent;
    let tags;try{tags=JSON.parse(card.dataset.tags);}catch{return [];}
